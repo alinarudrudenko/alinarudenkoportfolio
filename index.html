@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Alina Rudenko — Product & UX/UI Designer portfolio." />
+  <title>Alina Rudenko — Product Designer</title>
+  <style>
+    @font-face { font-family:"Host Grotesk"; src:url("public/fonts/host-grotesk-400.ttf") format("truetype"); font-weight:400; font-style:normal; font-display:swap; }
+    @font-face { font-family:"Host Grotesk"; src:url("public/fonts/host-grotesk-500.ttf") format("truetype"); font-weight:500; font-style:normal; font-display:swap; }
+    @font-face { font-family:"Host Grotesk"; src:url("public/fonts/host-grotesk-600.ttf") format("truetype"); font-weight:600; font-style:normal; font-display:swap; }
+    :root { --ink:#222; --muted:#777; --line:#e7e6e3; --paper:#fff; --warm:#fff0dc; }
+    * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body { margin:0; color:var(--ink); background:var(--paper); font-family:"Host Grotesk","Helvetica Neue",Arial,sans-serif; font-weight:400; }
+    a { color:inherit; text-decoration:none; }
+    img { display:block; max-width:100%; }
+    .wrap { width:min(1262px, calc(100% - 48px)); margin-inline:auto; }
+    .nav { position:absolute; z-index:5; inset:0 0 auto; height:67px; display:flex; align-items:center; justify-content:center; padding:24px 60px; font-size:16px; line-height:19.2px; font-weight:500; background:rgba(255,255,255,.3); }
+    .brand { position:absolute; left:60px; display:flex; align-items:center; gap:8px; }
+    .brand-icon { width:16px; height:16px; }
+    .links { display:flex; gap:30px; }
+    .links a { display:block; height:19.2px; overflow:hidden; }
+    .nav-roll-track { display:flex; flex-direction:column; transition:transform .42s cubic-bezier(.65,0,.2,1); }
+    .nav-roll-line { height:19.2px; flex:0 0 19.2px; display:flex; align-items:center; justify-content:center; white-space:nowrap; }
+    .links a:hover .nav-roll-track,.links a:focus-visible .nav-roll-track { transform:translateY(-19.2px); }
+    .nav-download-icon { width:16px; height:16px; margin-left:6px; }
+    .hero { min-height:750px; position:relative; overflow:hidden; display:grid; place-items:center; padding:110px 24px 50px; text-align:center; }
+    .hero::before { content:""; position:absolute; inset:-8px; background:url("public/assets/hero-background.png") center/cover no-repeat; }
+    .hero-inner { position:relative; width:min(1100px,100%); }
+    h1 { margin:0; font-size:clamp(48px,5.35vw,78px); line-height:1.05; letter-spacing:-.035em; font-weight:400; }
+    .intro { width:min(920px,100%); margin:22px auto 50px; font-size:20px; line-height:1.35; }
+    .chips { display:flex; justify-content:center; gap:10px; flex-wrap:wrap; }
+    .chip { position:relative; isolation:isolate; overflow:hidden; display:inline-flex; align-items:center; gap:6px; padding:10px 18px; border-radius:99px; color:#fff; background:#262626; font-size:16px; line-height:19.2px; font-weight:500; cursor:default; }
+    .chip::before { content:""; position:absolute; z-index:-1; left:18px; top:50%; width:12px; height:12px; border-radius:50%; background:#f08f34; transform:translate(-50%,-50%) scale(0); transition:transform .5s cubic-bezier(.65,0,.2,1); }
+    .chip:hover::before,.chip:focus-visible::before { transform:translate(-50%,-50%) scale(36); }
+    .chip img { position:relative; width:16px; height:16px; filter:invert(1); }
+    section { padding:96px 0; }
+    .section-head { display:flex; align-items:end; justify-content:space-between; margin-bottom:46px; }
+    h2 { margin:0; font-size:32px; line-height:1.05; letter-spacing:-.025em; }
+    .eyebrow { color:var(--muted); font-size:13px; text-transform:uppercase; letter-spacing:.04em; }
+    .work-list { display:grid; gap:30px; }
+    .case { min-height:480px; display:grid; grid-template-columns:1fr 1fr; border:1px solid var(--line); border-radius:16px; overflow:hidden; box-shadow:0 2px 8px rgba(0,0,0,.05); background:#fff; }
+    .case-copy { padding:25px; display:flex; flex-direction:column; }
+    .case-meta { display:flex; justify-content:space-between; gap:20px; color:#7c7c7c; text-transform:uppercase; font-size:14px; }
+    .case-main { margin-top:38px; }
+    .case h3 { margin:0 0 14px; max-width:560px; font-size:38px; line-height:1.08; letter-spacing:-.025em; font-weight:400; }
+    .case p { margin:0; color:#595959; font-size:16px; line-height:1.45; }
+    .tags { display:flex; gap:7px; flex-wrap:wrap; margin-top:18px; }
+    .tag { padding:7px 13px; border:1px solid #dedede; border-radius:999px; font-size:13px; }
+    .case-link { margin-top:auto; width:40px; height:40px; display:grid; place-items:center; border:1px solid #e5e4e7; border-radius:50%; background:#fff; transition:background-color .25s ease,border-color .25s ease; }
+    .case-link img { width:20px; height:20px; transition:filter .25s ease; }
+    .case-link:hover,.case-link:focus-visible,.case:hover .case-link { background:#f08f34; border-color:#f08f34; }
+    .case-link:hover img,.case-link:focus-visible img,.case:hover .case-link img { filter:brightness(0) invert(1); }
+    .case-image { min-height:420px; background:#f2f2f2; }
+    .case-image img { width:100%; height:100%; object-fit:cover; }
+    .tools { padding:100px 0; background:#fff; }
+    .tools .section-head { margin-bottom:42px; }
+    .tools-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
+    .tool { height:110px; display:flex; align-items:center; gap:20px; padding:24px; border:1px solid #f3f3f3; border-radius:12px; background:#fff; box-shadow:0 2px 4px rgba(0,0,0,.04),0 0 6px rgba(0,0,0,.01); }
+    .tool img { width:60px; height:60px; object-fit:contain; border-radius:8px; flex:0 0 60px; }
+    .tool strong { display:block; margin-bottom:4px; color:#282828; font-size:22px; line-height:26.4px; font-weight:500; }
+    .tool span { color:#828282; font-size:16px; line-height:19.2px; font-weight:400; }
+    .help-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
+    .help-card { min-height:190px; padding:24px; border:1px solid #f3f3f3; border-radius:12px; box-shadow:0 2px 4px rgba(0,0,0,.04),0 0 6px rgba(0,0,0,.01); }
+    .help-icon { width:42px; height:42px; margin-bottom:12px; display:grid; place-items:center; background:rgba(240,143,52,.18); border-radius:6px; }
+    .help-icon img { width:20px; height:20px; object-fit:contain; }
+    .help-icon img.product-icon { width:24px; height:24px; }
+    .help-card h3 { margin:0 0 6px; font-size:22px; font-weight:500; }
+    .help-card p { margin:0; color:#828282; font-size:16px; line-height:1.2; }
+    footer { height:517px; padding:100px 100px 120px; background:#fce9d6; }
+    footer .wrap { width:100%; }
+    .footer-content { display:flex; flex-direction:column; align-items:flex-start; gap:80px; }
+    .contact { width:100%; font-size:52px; line-height:57.2px; letter-spacing:0; font-weight:400; }
+    .email { display:block; margin-top:0; color:#828282; transition:color .25s ease; }
+    .email:hover,.email:focus-visible { color:#f08f34; }
+    .footer-linkedin { font-size:42px; line-height:46.2px; font-weight:400; transition:color .25s ease; }
+    .footer-linkedin:hover,.footer-linkedin:focus-visible { color:#f08f34; }
+    .custom-cursor,.custom-cursor * { cursor:none !important; }
+    .cursor { position:fixed; z-index:9999; left:0; top:0; width:12px; height:12px; pointer-events:none; opacity:0; border-radius:50%; background:rgba(0,0,0,.66); transform:translate(-50%,-50%); transition:width .22s ease,height .22s ease,border-radius .22s ease,background-color .22s ease,opacity .18s ease; }
+    .cursor.is-visible { opacity:1; }
+    .cursor.is-interactive { width:18px; height:18px; background:rgba(0,0,0,.82); }
+    .cursor.is-case { width:105px; height:39px; border-radius:99px; background:#f08f34; }
+    .cursor-label { position:absolute; inset:0; display:grid; place-items:center; color:#fff; font-family:"Host Grotesk","Helvetica Neue",Arial,sans-serif; font-size:16px; line-height:19.2px; font-weight:500; white-space:nowrap; opacity:0; transition:opacity .12s ease; }
+    .cursor.is-case .cursor-label { opacity:1; }
+    @media (max-width:900px) {
+      .nav { padding:0 24px; justify-content:flex-end; } .brand { left:24px; } .links { gap:16px; }
+      .case { grid-template-columns:1fr; } .case-image { min-height:360px; order:-1; } .case-copy { min-height:430px; }
+      .tools-grid { grid-template-columns:repeat(2,1fr); }
+      .help-grid { grid-template-columns:1fr; }
+      footer { height:auto; padding-inline:48px; }
+    }
+    @media (max-width:620px) {
+      .wrap { width:min(100% - 32px,1262px); } .nav { height:62px; } .links a:nth-child(2) { display:none; }
+      .hero { min-height:700px; padding-inline:16px; } .intro { font-size:17px; } .chips { gap:7px; } .chip { font-size:13px; padding:9px 13px; }
+      section { padding:70px 0; } .section-head { margin-bottom:30px; } h2 { font-size:27px; }
+      .case { min-height:0; } .case-image { min-height:270px; } .case-copy { min-height:410px; padding:20px; } .case h3 { font-size:31px; }
+      .case-meta { font-size:12px; } .tools-grid { grid-template-columns:1fr; } .tool { height:96px; }
+      footer { padding:70px 16px 80px; }
+      .footer-content { gap:52px; }
+      .contact { font-size:36px; line-height:1.1; }
+      .footer-linkedin { font-size:30px; line-height:1.1; }
+    }
+    @media (prefers-reduced-motion:reduce) {
+      html { scroll-behavior:auto; }
+      .chip::before,.nav-roll-track,.case-link,.case-link img,.email,.footer-linkedin { transition:none; }
+      .cursor,.cursor-label { transition:none; }
+    }
+    @media (pointer:coarse) { .cursor { display:none; } }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <nav class="nav" aria-label="Main navigation">
+      <a class="brand" href="#top"><img class="brand-icon" src="public/assets/icon-star.svg" alt="" />Alina Rudenko</a>
+      <div class="links">
+        <a href="#work">
+          <span class="nav-roll-track">
+            <span class="nav-roll-line">View works</span>
+            <span class="nav-roll-line" aria-hidden="true">View works</span>
+          </span>
+        </a>
+        <a href="cv.pdf" download>
+          <span class="nav-roll-track">
+            <span class="nav-roll-line">Download CV <img class="nav-download-icon" src="public/assets/icon-download.svg" alt="" /></span>
+            <span class="nav-roll-line" aria-hidden="true">Download CV <img class="nav-download-icon" src="public/assets/icon-download.svg" alt="" /></span>
+          </span>
+        </a>
+        <a href="https://www.linkedin.com/in/alina-rudenko-42a43b23a/" target="_blank" rel="noreferrer">
+          <span class="nav-roll-track">
+            <span class="nav-roll-line">LinkedIn</span>
+            <span class="nav-roll-line" aria-hidden="true">LinkedIn</span>
+          </span>
+        </a>
+      </div>
+    </nav>
+    <div class="hero-inner" id="top">
+      <h1>Product Designer focused on clarity,<br />logic, and thoughtful experiences.</h1>
+      <p class="intro">Hi, I’m Alina. I’m a UX/UI Designer with 4 years of experience working on complex, data-heavy digital products. I work across research, user flows, product logic, interfaces, and design systems — always looking for ways to make complex things feel clear and intuitive.</p>
+      <div class="chips" aria-label="Skills">
+        <span class="chip" tabindex="0"><img src="public/assets/icon-star.svg" alt="" />UX Research</span><span class="chip" tabindex="0"><img src="public/assets/icon-star.svg" alt="" />Product Thinking</span><span class="chip" tabindex="0"><img src="public/assets/icon-star.svg" alt="" />User Flows</span><span class="chip" tabindex="0"><img src="public/assets/icon-star.svg" alt="" />Prototyping</span><span class="chip" tabindex="0"><img src="public/assets/icon-star.svg" alt="" />UI Design</span><span class="chip" tabindex="0"><img src="public/assets/icon-star.svg" alt="" />Design Systems</span>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section id="work">
+      <div class="wrap">
+        <div class="section-head"><h2>Selected Work</h2><span class="eyebrow">2022–2026</span></div>
+        <div class="work-list">
+          <article class="case">
+            <div class="case-copy">
+              <div class="case-meta"><span>Land & Real Estate Data Platform</span><span>PropTech</span></div>
+              <div class="case-main"><h3>Turning complex property data into actionable workflows</h3><p>A data-driven platform for researching land properties, analyzing market data, and supporting real estate decisions.</p><div class="tags"><span class="tag">Product Design</span><span class="tag">UX Optimization</span></div></div>
+              <a class="case-link" href="#" aria-label="Open property platform case study"><img src="public/assets/icon-arrow-up-right.svg" alt="" /></a>
+            </div>
+            <div class="case-image"><img src="public/assets/project-property.png" alt="Aerial property map interface" /></div>
+          </article>
+          <article class="case">
+            <div class="case-copy">
+              <div class="case-meta"><span>Influencer Marketing Platform</span><span>Creator Economy</span></div>
+              <div class="case-main"><h3>Rethinking the creator experience beyond the MVP</h3><p>A mobile platform connecting creators and brands through paid campaigns and gifted collaborations.</p><div class="tags"><span class="tag">Product Design</span><span class="tag">UX Redesign</span></div></div>
+              <a class="case-link" href="#" aria-label="Open creator platform case study"><img src="public/assets/icon-arrow-up-right.svg" alt="" /></a>
+            </div>
+            <div class="case-image"><img src="public/assets/project-creator.png" alt="Creator marketing mobile product" /></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="tools">
+      <div class="wrap">
+        <div class="section-head"><h2>Tools & Workflow</h2></div>
+        <div class="tools-grid">
+          <div class="tool"><img src="public/assets/tool-01.png" alt="Figma" /><div><strong>Figma</strong><span>Design, prototyping & design systems</span></div></div>
+          <div class="tool"><img src="public/assets/tool-02.png" alt="Miro" /><div><strong>FigJam / Miro</strong><span>Research, flows & product thinking</span></div></div>
+          <div class="tool"><img src="public/assets/tool-03.png" alt="Linear" /><div><strong>Linear</strong><span>Product planning & task tracking</span></div></div>
+          <div class="tool"><img src="public/assets/tool-04.png" alt="Notion" /><div><strong>Notion</strong><span>Documentation & project organization</span></div></div>
+          <div class="tool"><img src="public/assets/tool-05.png" alt="Mobbin" /><div><strong>Mobbin</strong><span>UX pattern research & inspiration</span></div></div>
+          <div class="tool"><img src="public/assets/tool-06.png" alt="ChatGPT" /><div><strong>ChatGPT</strong><span>AI-assisted research</span></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <div class="section-head"><h2>How I can help</h2></div>
+        <div class="help-grid">
+          <article class="help-card"><div class="help-icon"><img class="product-icon" src="public/assets/icon-product-thinking.svg" alt="" /></div><h3>Product Thinking</h3><p>Connecting user needs, business goals, and product decisions to solve the right problems.</p></article>
+          <article class="help-card"><div class="help-icon"><img src="public/assets/icon-ux-ui.svg" alt="" /></div><h3>UX & UI Design</h3><p>Turning complex workflows into clear, intuitive experiences for web and mobile products.</p></article>
+          <article class="help-card"><div class="help-icon"><img src="public/assets/icon-design-systems.svg" alt="" /></div><h3>Design Systems</h3><p>Building reusable components and consistent patterns that help products scale.</p></article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-content">
+      <div class="contact">Connect, collaborate,<br />or just say hello<a class="email" href="mailto:alinaroudenko@gmail.com">alinaroudenko@gmail.com</a></div>
+      <a class="footer-linkedin" href="https://www.linkedin.com/in/alina-rudenko-42a43b23a/" target="_blank" rel="noreferrer">Linkedin</a>
+    </div>
+  </footer>
+  <div class="cursor" aria-hidden="true"><span class="cursor-label">View case</span></div>
+  <script>
+    (() => {
+      const finePointer = window.matchMedia('(pointer: fine)');
+      const cursor = document.querySelector('.cursor');
+      if (!cursor || !finePointer.matches) return;
+
+      document.documentElement.classList.add('custom-cursor');
+
+      window.addEventListener('mousemove', (event) => {
+        cursor.style.left = `${event.clientX}px`;
+        cursor.style.top = `${event.clientY}px`;
+        cursor.classList.add('is-visible');
+
+        const target = event.target;
+        const isCase = target instanceof Element && target.closest('.case');
+        const isInteractive = target instanceof Element && target.closest('a, button, [role="button"], input, select, textarea');
+        cursor.classList.toggle('is-case', Boolean(isCase));
+        cursor.classList.toggle('is-interactive', !isCase && Boolean(isInteractive));
+      });
+
+      document.addEventListener('mouseleave', () => cursor.classList.remove('is-visible'));
+      document.addEventListener('mouseenter', () => cursor.classList.add('is-visible'));
+    })();
+  </script>
+</body>
+</html>
