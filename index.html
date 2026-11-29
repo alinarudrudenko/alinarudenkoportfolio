@@ -87,15 +87,15 @@
     .cursor.is-case .cursor-label { opacity:1; }
     @media (max-width:900px) {
       .nav { padding:0 24px; justify-content:flex-end; } .brand { left:24px; } .links { gap:16px; }
-      h1 .title-line { white-space:normal; }
       .title-wrap { height:auto; padding-inline:0; }
-      h1 { font-size:clamp(48px,7vw,68px); line-height:1.05; }
+      h1 { font-size:48px; line-height:1.05; }
       .case { grid-template-columns:1fr; } .case-image { min-height:360px; order:-1; } .case-copy { min-height:430px; }
       .tools-grid { grid-template-columns:repeat(2,1fr); }
       .help-grid { grid-template-columns:1fr; }
       footer { height:auto; padding-inline:48px; }
     }
     @media (max-width:620px) {
+      h1 .title-line { white-space:normal; }
       .wrap { width:min(100% - 32px,1262px); } .nav { height:62px; } .links a:nth-child(2) { display:none; }
       .hero { min-height:700px; padding-inline:16px; } .intro { font-size:17px; } .chips { gap:7px; } .chip { font-size:13px; padding:9px 13px; }
       section { padding:70px 0; } .section-head { margin-bottom:30px; } h2 { font-size:27px; }
